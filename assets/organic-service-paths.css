@@ -1,0 +1,71 @@
+.organic-service-paths {
+  background: #f6f9fa;
+  color: #07111f;
+  padding: 72px 24px;
+}
+
+.organic-service-paths-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.organic-service-paths-kicker {
+  color: #14768a;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.organic-service-paths h2 {
+  max-width: 800px;
+  margin: 14px 0 18px;
+  font: 600 clamp(2rem, 4vw, 3.2rem)/1.14 "Playfair Display", Georgia, serif;
+}
+
+.organic-service-paths-lead {
+  max-width: 810px;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.organic-service-paths h3 {
+  margin: 36px 0 16px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.organic-city-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.organic-city-links a {
+  padding: 11px 16px;
+  border: 1px solid #b7cdd2;
+  border-radius: 999px;
+  background: #fff;
+  color: #114c5b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.organic-city-links a:hover,
+.organic-city-links a:focus-visible {
+  border-color: #14768a;
+  background: #e8f5f7;
+}
+
+.organic-security-link {
+  display: inline-block;
+  margin-top: 28px;
+  color: #114c5b;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 620px) {
+  .organic-service-paths { padding: 56px 20px; }
+  .organic-city-links a { width: 100%; }
+}
