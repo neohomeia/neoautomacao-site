@@ -108,7 +108,7 @@ test('acceptance loads one container and records contact method without personal
   const site = runTracking();
   site.choose('granted');
   assert.equal(site.scripts.length, 1);
-  assert.match(site.scripts[0].src, /GTM-NW8PWQ5Z/);
+  assert.match(site.scripts[0].src, /GTM-WHJQM7JM/);
   site.clickLink('https://wa.me/5547996830740?text=private');
   site.clickLink('tel:+5547996830740');
   site.clickQuote();
