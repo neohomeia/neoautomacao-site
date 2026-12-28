@@ -2,7 +2,7 @@
 (() => {
   'use strict';
 
-  const containerId = 'GTM-NW8PWQ5Z';
+  const containerId = 'GTM-WHJQM7JM';
   const storageKey = 'neohome-analytics-consent-v1';
   const denied = {
     analytics_storage: 'denied',
