@@ -125,14 +125,24 @@
     const style = document.createElement('style');
     style.textContent = '#neo-analytics-choice{position:fixed;z-index:2147483647;left:16px;right:16px;bottom:16px;max-width:640px;margin:auto;padding:16px 18px;background:#fff;color:#142b3d;border:1px solid #d5dfe3;border-radius:8px;box-shadow:0 12px 36px #0004;font:14px/1.45 Arial,sans-serif}#neo-analytics-choice p{margin:0 0 12px}#neo-analytics-choice>div{display:flex;gap:10px;flex-wrap:wrap}#neo-analytics-choice button{padding:8px 12px;border:1px solid #167d8d;border-radius:4px;background:#fff;color:#135668;font:inherit;cursor:pointer}#neo-analytics-choice button[data-choice="granted"]{background:#167d8d;color:#fff}#neo-analytics-choice button:focus-visible,#neo-analytics-manage:focus-visible{outline:2px solid #167d8d;outline-offset:2px}#neo-analytics-manage{display:inline-block;margin:0 0 0 12px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}';
     document.head.appendChild(style);
-    const footer = document.querySelector('footer');
-    if (footer) {
+    function attachManageButton() {
+      if (document.querySelector('#neo-analytics-manage')) return true;
+      const footer = document.querySelector('footer');
+      if (!footer) return false;
       const manage = document.createElement('button');
       manage.id = 'neo-analytics-manage';
       manage.type = 'button';
       manage.textContent = 'Preferências de privacidade';
       manage.addEventListener('click', showPreferences);
       footer.appendChild(manage);
+      return true;
+    }
+    if (!attachManageButton()) {
+      // The React home page renders its footer after DOMContentLoaded.
+      const observer = new MutationObserver(() => {
+        if (attachManageButton()) observer.disconnect();
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
     }
     if (choice !== 'granted' && choice !== 'denied') showPreferences();
   }
