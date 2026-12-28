@@ -19,13 +19,17 @@ O contêiner informado é `GTM-NW8PWQ5Z`. Antes de criar tags, conferir se ele j
 5. Não criar também um acionador de clique em links WhatsApp/telefone para a mesma tag. O evento do `dataLayer` já representa esses cliques.
 6. Em **Prévia**, verificar a página inicial, uma página de cidade e `/homeia/`: antes do aceite não deve haver tag GA4; depois do aceite, deve haver um `page_view` por carregamento e um `contact_click` por clique. Verificar `whatsapp` e `phone`. Não publicar o contêiner até a autorização do proprietário.
 
+## Verificado no GA4
+
+- A propriedade Neo Home automação residencial tem um fluxo da Web para `https://neoautomacao.com.br` com ID de medição `G-SYTNTH3ZLB`.
+- O fluxo informa que não recebeu dados nas últimas 48 horas; a lista de eventos recentes está vazia.
+- Foi criada a dimensão personalizada **Método de contato**, de escopo **Evento**, com parâmetro `contact_method`.
+
 ## Configuração pendente no GA4
 
-1. Conferir se o fluxo da Web de `neoautomacao.com.br` usa o ID `G-SYTNTH3ZLB`.
-2. Após publicar site e contêiner com autorização, conferir **Tempo real** e **DebugView**: um `page_view` e um `contact_click` por ação, com `contact_method` correto.
-3. Para separar canais nos relatórios, criar a dimensão personalizada de escopo **Evento** com parâmetro `contact_method`.
-4. Se cliques de contato forem a meta comercial, marcar `contact_click` como **evento principal**. Ele representa intenção de contato, não uma venda ou atendimento concluído. No Google Ads, importar esse evento apenas uma vez e não marcar o evento automático `click` como a mesma conversão.
-5. Se um formulário real for adicionado no futuro, registrar um evento próprio somente após confirmação de envio bem-sucedido. Não usar a simulação do HomeIA como lead.
+1. Após publicar site e contêiner com autorização, conferir **Tempo real** e **DebugView**: um `page_view` e um `contact_click` por ação, com `contact_method` correto.
+2. Se cliques de contato forem a meta comercial, marcar `contact_click` como **evento principal**. Ele representa intenção de contato, não uma venda ou atendimento concluído. No Google Ads, importar esse evento apenas uma vez e não marcar o evento automático `click` como a mesma conversão.
+3. Se um formulário real for adicionado no futuro, registrar um evento próprio somente após confirmação de envio bem-sucedido. Não usar a simulação do HomeIA como lead.
 
 ## Validação local
 
