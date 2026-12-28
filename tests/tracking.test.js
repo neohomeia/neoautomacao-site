@@ -7,13 +7,15 @@ const { execFileSync } = require('node:child_process');
 
 const source = fs.readFileSync(path.join(__dirname, '../assets/tracking.js'), 'utf8');
 
-function runTracking(initialChoice = null) {
+function runTracking(initialChoice = null, lateFooter = false) {
   const handlers = {};
   const scripts = [];
   const stored = new Map(initialChoice ? [['neohome-analytics-consent-v1', initialChoice]] : []);
   let panel;
   let manage;
   let reloads = 0;
+  let footerReady = !lateFooter;
+  let footerObserver;
 
   const document = {
     readyState: 'loading',
@@ -31,7 +33,8 @@ function runTracking(initialChoice = null) {
     },
     querySelector(selector) {
       if (selector === '#neo-analytics-choice') return panel;
-      if (selector === 'footer') return { appendChild(node) { manage = node; } };
+      if (selector === 'footer') return footerReady ? { appendChild(node) { manage = node; } } : null;
+      if (selector === '#neo-analytics-manage') return manage;
       if (selector === '#quoteDetails') return { value: 'Sala: luzes' };
       return null;
     }
@@ -39,6 +42,11 @@ function runTracking(initialChoice = null) {
   const context = {
     window: {}, document, URL, Date,
     Element: class {},
+    MutationObserver: class {
+      constructor(callback) { this.callback = callback; footerObserver = this; }
+      observe() {}
+      disconnect() { this.disconnected = true; }
+    },
     location: { href: 'https://neoautomacao.com.br/', reload() { reloads++; } },
     localStorage: {
       getItem(key) { return stored.get(key) || null; },
@@ -69,7 +77,9 @@ function runTracking(initialChoice = null) {
 
   return {
     context, scripts, stored, choose, clickLink, clickQuote,
+    mountFooter() { footerReady = true; footerObserver.callback(); },
     get panel() { return panel; },
+    get manage() { return manage; },
     get reloads() { return reloads; }
   };
 }
@@ -82,6 +92,16 @@ test('GTM does not load before consent or after refusal', () => {
   assert.equal(site.context.window.dataLayer.filter(item => item.event === 'neo_contact_click').length, 0);
   site.choose('denied');
   assert.equal(site.scripts.length, 0);
+});
+
+test('privacy control appears when the React footer renders later', () => {
+  const site = runTracking(null, true);
+  assert.equal(site.manage, undefined);
+  site.mountFooter();
+  assert.ok(site.manage);
+  site.choose('denied');
+  site.manage.click();
+  assert.ok(site.panel);
 });
 
 test('acceptance loads one container and records contact method without personal data', () => {
